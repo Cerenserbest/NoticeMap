@@ -1,0 +1,44 @@
+{
+  "title": "Menemen İlçesi Arazi Değişimi ve İklim Riski Raporu (2017–2025)",
+  "subtitle": "YİDEP hazırlığına yönelik uydu tabanlı ön değerlendirme",
+  "generated_by": "Bu metin, NoticeMap hesaplama hattının ürettiği sayılardan bir büyük dil modeli tarafından yazılmıştır. Metindeki tüm sayılar Earth Engine ve Python hesaplarından gelir; model sayı üretmez.",
+  "sections": [
+    {
+      "heading": "1. Yönetici Özeti",
+      "body": "2017–2025 döneminde Menemen ilçesinde (645 km²) yapılaşmış alan 6.639 hektardan 7.973 hektara çıkarak yaklaşık %20 arttı (+1.333 ha). Aynı dönemde tarım, mera, ağaçlık ve sulak alanlardan oluşan yeşil dokuda net 1.493 hektarlık kayıp tespit edildi. En çarpıcı değişim sulak alanlarda: Gediz Deltası çevresindeki sazlık/bataklık örtüsü 277 hektardan 87 hektara geriledi. Bu dönüşüm, ilçenin karbon stoğunda tahmini 97.600 ton CO₂e azalmaya ve 50 mm'lik tek bir yağışta yeni yapılaşmış alanlardan yaklaşık 287.000 m³ ek yüzey akışına karşılık gelmektedir."
+    },
+    {
+      "heading": "2. Temel Bulgular",
+      "items": [
+        "Yapılaşma: +1.333 ha (+%20,1). Yeni yapılaşmanın yaklaşık %61'i tarım arazisi, %23'ü çalılık/mera üzerinde gerçekleşti (Gediz Deltası pilot alanı, Dynamic World geçiş analizi).",
+        "Yeşil alan kaybı: Tarım −876 ha, çalılık/mera −1.191 ha, sulak alan −190 ha; ağaçlık alan +792 ha (kısmen sınıflandırma farkı ve ağaçlandırma).",
+        "Karbon yutağı: İlçe karbon stoğu tahmini 18,10 milyon t CO₂e'den 18,00 milyon t CO₂e'ye düştü (−97.600 t CO₂e).",
+        "Kentsel ısı adası: 2025 yazında yoğun yapılaşmış hücrelerde ortalama yüzey sıcaklığı 47,1 °C, ağaçlık hücrelerde 41,0 °C — yaklaşık 6 °C fark.",
+        "Taşkın: 78 hücre (yaklaşık 78 km²) yüksek riskli sınıfta; bu alanlarda 8 yılda 64 ha yeni yapılaşma oluştu.",
+        "Yağmur suyu: 50 mm yağışta yapılaşmış alan hektar başına ~347 m³, tarım alanı ~160 m³, ağaçlık alan ~58 m³ akış üretir."
+      ]
+    },
+    {
+      "heading": "3. Öncelikli Bölgeler",
+      "items": [
+        "Hızlı yapılaşan yerleşimler: Villakent (+79 ha), Ulus (+68 ha), Yayla (+65 ha), Yahşelli (+64 ha), Kır (+62 ha).",
+        "Taşkın riski yüksek yerleşimler: Süzbeyli ve Gazi Mustafa Kemal (Gediz Deltası alçak kotu).",
+        "Orta riskli ve yapılaşma baskısı altındaki yerleşimler: Güneri, Seyrek, 9 Eylül, Ulus, 30 Ağustos, Asarlık."
+      ]
+    },
+    {
+      "heading": "4. YİDEP'e Yönelik Eylem Önerileri",
+      "items": [
+        "Azaltım: Gediz Deltası sulak alanlarının koruma statüsünün imar planlarına işlenmesi ve kaybedilen sazlık alanların restorasyonu (karbon yutağı).",
+        "Uyum (taşkın): Yüksek riskli hücrelerde yeni yapılaşma izinlerinin taşkın etki değerlendirmesine bağlanması; geçirimli yüzey ve yağmur bahçesi zorunluluğu.",
+        "Uyum (sıcaklık): Yapılaşmanın hızlandığı Ulus, Yahşelli ve Menemen merkezde gölgelendirme, sokak ağaçlandırması ve serin çatı uygulamaları.",
+        "Tarım arazisi koruma: Yeni yapılaşmanın çoğunluğunun tarım arazisinden gelmesi nedeniyle Menemen Ovası'nda tarım arazisi dönüşümlerinin yıllık izlenmesi.",
+        "İzleme: Bu analizin yıllık (pilotta aylık) tekrarlanarak restorasyon ve koruma kararlarının etkisinin uydudan doğrulanması."
+      ]
+    },
+    {
+      "heading": "5. Yöntem ve Sınırlılıklar",
+      "body": "Arazi örtüsü Google Dynamic World (Sentinel-2, 10 m) yıllık baskın sınıf haritalarından; yüzey sıcaklığı Landsat 8/9 yaz ortalamasından; taşkın göstergesi Global Flood Database (2000–2018) ve SRTM kotundan hesaplanmıştır. Bulgular Esri Sentinel-2 Land Cover verisiyle çapraz kontrol edilmiş ve aynı yönde bulunmuştur. Karbon stoku ve akış katsayıları literatürden alınan temsili değerlerdir ve saha ölçümleriyle kalibre edilmemiştir. İlçe genelindeki ~3 °C sıcaklık artışının önemli bir kısmı yıllar arası iklim farkından kaynaklanır; yapılaşmanın etkisi en iyi aynı yıl içindeki yapılaşmış/yeşil alan farkıyla (≈6 °C) ifade edilir. Yerleşim konumları yaklaşıktır."
+    }
+  ]
+}

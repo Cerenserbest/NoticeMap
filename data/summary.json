@@ -1,0 +1,168 @@
+{
+ "region": "Menemen ilçesi (İzmir)",
+ "years": [
+  2017,
+  2025
+ ],
+ "cells": 719,
+ "area_ha": 64517,
+ "classes_ha": {
+  "Su": {
+   "2017": 2689,
+   "2025": 1883,
+   "fark": -806
+  },
+  "Ağaç": {
+   "2017": 15620,
+   "2025": 16412,
+   "fark": 792
+  },
+  "Çayır": {
+   "2017": 92,
+   "2025": 64,
+   "fark": -28
+  },
+  "Sulak alan": {
+   "2017": 277,
+   "2025": 87,
+   "fark": -190
+  },
+  "Tarım": {
+   "2017": 25061,
+   "2025": 24185,
+   "fark": -876
+  },
+  "Çalılık/mera": {
+   "2017": 13262,
+   "2025": 12071,
+   "fark": -1191
+  },
+  "Yapılaşma": {
+   "2017": 6639,
+   "2025": 7973,
+   "fark": 1333
+  },
+  "Çıplak toprak": {
+   "2017": 877,
+   "2025": 1842,
+   "fark": 965
+  }
+ },
+ "built_ha": {
+  "2017": 6639,
+  "2025": 7973
+ },
+ "built_change_pct": 20.1,
+ "green_loss_ha": 1493,
+ "wetland_change_ha": -190,
+ "co2_stock_t": {
+  "2017": 18101168,
+  "2025": 18003543
+ },
+ "co2_change_t": -97625,
+ "runoff_m3_50mm": {
+  "2017": 9626981,
+  "2025": 9760947
+ },
+ "runoff_change_pct": 1.4,
+ "lst_summer_mean_c": {
+  "2017": 41.3,
+  "2025": 44.2
+ },
+ "lst_change_newly_built_cells_c": 3.2,
+ "lst_change_all_cells_c": 2.96,
+ "extra_runoff_new_built_m3_50mm": 287220,
+ "runoff_mm_50mm": {
+  "Yapılaşma": 34.7,
+  "Tarım": 16.0,
+  "Ağaç": 5.8
+ },
+ "lst25_built_cells_c": 47.1,
+ "lst25_green_cells_c": 41.0,
+ "high_risk_cells": 78,
+ "built_in_high_risk_pct": 6.3,
+ "new_built_in_high_risk_ha": 64,
+ "top_built_cells": [
+  "504_4271",
+  "493_4272",
+  "515_4278",
+  "501_4281",
+  "492_4273",
+  "515_4275",
+  "513_4274",
+  "508_4272",
+  "508_4274",
+  "501_4280"
+ ],
+ "method": {
+  "land_cover": "Google Dynamic World V1, yıllık baskın sınıf (mode), 10 m",
+  "lst": "Landsat 8/9 C2 L2 ST_B10, Haziran–Ağustos bulutsuz ortalama (°C)",
+  "flood": "Global Flood Database (MODIS 2000–2018) taşkın izi + SRTM kot < 5 m",
+  "carbon": "Sınıf başına temsili karbon stoğu (t C/ha): Su 0, Ağaç 150, Çayır 60, Sulak alan 250, Tarım 55, Çalılık/mera 75, Yapılaşma 20, Çıplak toprak 15; CO2e = C × 44/12",
+  "runoff": "SCS Eğri Numarası, toprak grubu C, 50 mm tasarım yağışı",
+  "risk": "Taşkın riski = 0.35×alçak kot oranı + 0.35×taşkın izi + 0.30×yapılaşma oranı (0–100)",
+  "caveat": "Prototip: katsayılar temsilidir, saha verisiyle kalibre edilmemiştir."
+ },
+ "automl": {
+  "exp_new_built_ha_2029": 1285,
+  "points_used": 34992,
+  "models": [
+   {
+    "model": "Lojistik regresyon (taban)",
+    "ROC-AUC": 0.921,
+    "PR-AUC": 0.281,
+    "en iyi F1": 0.368,
+    "eşik": 0.947,
+    "precision": 0.312,
+    "recall": 0.448
+   },
+   {
+    "model": "AutoGluon",
+    "ROC-AUC": 0.926,
+    "PR-AUC": 0.263,
+    "en iyi F1": 0.342,
+    "eşik": 0.072,
+    "precision": 0.255,
+    "recall": 0.518
+   },
+   {
+    "model": "FLAML",
+    "ROC-AUC": 0.907,
+    "PR-AUC": 0.23,
+    "en iyi F1": 0.322,
+    "eşik": 0.005,
+    "precision": 0.278,
+    "recall": 0.382
+   }
+  ],
+  "top_features": [
+   [
+    "p_built",
+    0.1531
+   ],
+   [
+    "built_150m",
+    0.0341
+   ],
+   [
+    "p_crops",
+    0.0135
+   ],
+   [
+    "dist_built",
+    0.0095
+   ],
+   [
+    "built_500m",
+    0.0073
+   ],
+   [
+    "dist_menemen",
+    0.007
+   ]
+  ],
+  "train": "2017 özellikleri → 2021 etiketi",
+  "test": "2021 özellikleri → 2025 etiketi",
+  "predict": "2025 özellikleri → 2029"
+ }
+}

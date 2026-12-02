@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoticeMap — Menemen</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <h1>NoticeMap</h1>
+      <p>Menemen Ovası &amp; Gediz Deltası · uydu tabanlı arazi değişimi izleme</p>
+    </div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-view="expert">Uzman Paneli</button>
+    <button class="tab" data-view="citizen">Vatandaş</button>
+  </nav>
+</header>
+
+<!-- ================= UZMAN PANELİ ================= -->
+<main id="view-expert" class="view active">
+  <section class="kpis" id="kpis"></section>
+
+  <section class="grid-2">
+    <div class="card map-card">
+      <div class="card-head">
+        <h2>Harita</h2>
+        <select id="layerSelect">
+          <option value="d_built_ha">Yapılaşma değişimi 2017→2025 (ha)</option>
+          <option value="p2029_pct">2029 yapılaşma olasılığı (%) · AutoML tahmini</option>
+          <option value="built25_pct">Yapılaşma oranı 2025 (%)</option>
+          <option value="flood_risk">Taşkın riski skoru</option>
+          <option value="lst25">Yaz yüzey sıcaklığı 2025 (°C)</option>
+          <option value="d_co2_t">Karbon stoğu değişimi (t CO₂e)</option>
+          <option value="d_green_ha">Yeşil alan değişimi (ha)</option>
+        </select>
+      </div>
+      <div id="mapExpert" class="map"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card" id="cellPanel">
+      <div class="card-head"><h2>Hücre / Yerleşim Detayı</h2></div>
+      <div id="cellDetail" class="muted">Haritada bir hücreye tıklayın.</div>
+      <div style="height:260px"><canvas id="cellChart"></canvas></div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-head"><h2>Arazi örtüsü: 2017 vs 2025</h2><span class="tag">Dynamic World · ilçe geneli</span></div>
+      <canvas id="classChart" height="230"></canvas>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Doğrulama: iki bağımsız veri seti</h2><span class="tag">Gediz Deltası pilot alanı</span></div>
+      <canvas id="validChart" height="230"></canvas>
+      <p class="note">Esri Sentinel-2 Land Cover ve Google Dynamic World aynı yönde değişim gösteriyor.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Yerleşimler</h2><span class="tag">en hızlı yapılaşandan sırala · başlığa tıklayın</span></div>
+    <div class="table-wrap"><table id="placeTable"></table></div>
+  </section>
+
+
+  <section class="grid-2" id="automlSection">
+    <div class="card">
+      <div class="card-head"><h2>2029 tahmini · AutoML</h2><span class="tag ai">AutoGluon · zamansal doğrulama</span></div>
+      <div id="automlCard" class="muted">Model sonuçları yükleniyor…</div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Modeli en çok ne etkiliyor?</h2><span class="tag">permütasyon önemi</span></div>
+      <canvas id="featChart" height="230"></canvas>
+      <p class="note">Bir özellik karıştırıldığında modelin PR-AUC skorunun ne kadar düştüğü. Yapılaşma en çok mevcut yapıların hemen çevresinde ve tarım arazisine doğru büyüyor.</p>
+    </div>
+  </section>
+
+  <section class="grid-2 scen-grid">
+    <div class="card scenario">
+      <div class="card-head"><h2>Restorasyon senaryosu</h2><span class="tag">ne olur, eğer…?</span></div>
+      <label>Kaybedilen sulak alanın (<span id="wetLostHa">–</span> ha) geri kazanılan oranı: <b id="wetVal">50</b>%</label>
+      <input type="range" id="wetSlider" min="0" max="100" value="50">
+      <label>Yeni yapılaşma alanında (<span id="builtNewHa">–</span> ha) geçirimli yüzey / yeşil çatı oranı: <b id="permVal">20</b>%</label>
+      <input type="range" id="permSlider" min="0" max="100" value="20">
+      <label>Sokak ağaçlandırması ile yapılaşmış alana eklenen ağaç örtüsü: <b id="treeVal">5</b>%</label>
+      <input type="range" id="treeSlider" min="0" max="20" value="5">
+      <div class="scen-out" id="scenOut"></div>
+      <p class="note">Hesap, uygulamadaki katsayılarla yapılır: sulak alan 250, çıplak toprak 15 t C/ha; kent ağaçları +40 t C/ha (olgunlaştığında); 50 mm yağışta akış yapılaşma 34,7 mm, geçirimli/yeşil yüzey 16 mm. 1 otomobil ≈ 4,6 t CO₂/yıl.</p>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Vatandaş bildirimleri</h2><span class="tag" id="repCount">0 bildirim</span></div>
+      <div id="reportsList" class="muted">Henüz bildirim yok. Vatandaş ekranındaki “Belediyeye bildir” butonuyla gönderilen bildirimler burada görünür.</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Uydu kanıtı</h2></div>
+    <div class="evidence">
+      <figure><img src="data/images/esri_2017.png" alt="2017 arazi örtüsü"><figcaption>2017 · Esri Sentinel-2 Land Cover</figcaption></figure>
+      <figure><img src="data/images/esri_2025.png" alt="2025 arazi örtüsü"><figcaption>2025 · Esri Sentinel-2 Land Cover</figcaption></figure>
+      <figure><img src="data/images/gee_yeni_yapilasma_2017_2025.png" alt="Yeni yapılaşma"><figcaption>Pembe: 2017→2025 yeni yapılaşma · Google Earth Engine / Dynamic World</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card report" id="report">
+    <div class="card-head">
+      <h2>YİDEP Raporu</h2>
+      <div><span class="tag ai">LLM ile yazıldı · sayılar hesaplamadan</span>
+      <button class="btn" onclick="window.print()">Yazdır / PDF</button></div>
+    </div>
+    <div id="reportBody"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Yöntem</h2></div>
+    <ul id="methodList" class="method"></ul>
+  </section>
+</main>
+
+<!-- ================= VATANDAŞ ================= -->
+<main id="view-citizen" class="view">
+  <section class="citizen-hero">
+    <h2>Yaşadığın yerde neler değişiyor?</h2>
+    <p>Mahalleni seç ya da haritada bir noktaya tıkla. Uydu verileriyle 2017'den bu yana yaşanan değişimi sade bir dille göster.</p>
+    <select id="placeSelect"><option value="">Mahalle / köy seçin…</option></select>
+  </section>
+  <section class="grid-2 citizen-grid">
+    <div class="card"><div id="mapCitizen" class="map tall"></div><div class="legend"><span>Taşkın riski</span><span>Düşük</span><div class="bar" style="background:linear-gradient(90deg,#e3eedc,#bcd5e6,#5d9bc9,#1f5f99,#0b2f55)"></div><span>Yüksek</span></div></div>
+    <div class="card" id="citizenCard"><p class="muted">Henüz bir yer seçilmedi.</p></div>
+  </section>
+  <p class="footnote">Kaynak: Google Dynamic World, Landsat 8/9, Global Flood Database, SRTM · NoticeMap prototipi. Değerler tahminidir; resmi taşkın haritalarının yerini tutmaz.</p>
+</main>
+
+<div class="modal" id="notifyModal">
+  <div class="modal-box">
+    <h3>Belediyeye bildir</h3>
+    <p class="muted" id="notifyPlace" style="margin:2px 0 12px"></p>
+    <label>Konu</label>
+    <select id="notifyType">
+      <option>Su baskını / taşkın</option><option>Yeşil alan / ağaç kaybı</option>
+      <option>Sulak alan / sazlık tahribatı</option><option>Aşırı sıcak / gölge eksikliği</option><option>Diğer</option>
+    </select>
+    <label>Açıklama</label>
+    <textarea id="notifyText" rows="4" placeholder="Ne gözlemlediniz? Örn: Geçen kış sokağımız iki kez su bastı."></textarea>
+    <div class="modal-actions"><button class="btn ghost" id="notifyCancel">Vazgeç</button><button class="btn" id="notifySend">Gönder</button></div>
+    <p class="note">Prototip: bildirim bu bilgisayarda saklanır ve uzman panelinde görünür.</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer class="foot">NoticeMap · ListCrafty · GreenTech Hackathon 2026</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

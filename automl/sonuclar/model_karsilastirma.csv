@@ -1,0 +1,4 @@
+model,ROC-AUC,PR-AUC,en iyi F1,eşik,precision,recall
+Lojistik regresyon (taban),0.921,0.281,0.368,0.947,0.312,0.448
+AutoGluon,0.926,0.263,0.342,0.072,0.255,0.518
+FLAML,0.907,0.23,0.322,0.005,0.278,0.382

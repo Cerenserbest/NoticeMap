@@ -1,0 +1,288 @@
+{
+ "bolge": "Menemen ve Gediz Deltası (harita görünümü, merkez 26.98E 38.62N, zoom 12)",
+ "kaynaklar": {
+  "esri": "Esri Sentinel-2 10m Land Cover (Esri & Impact Observatory)",
+  "dynamic_world": "Google Dynamic World V1 (GEE, yıllık mode kompozit, 10 m)"
+ },
+ "toplam_alan_ha": 71952,
+ "karsilastirma": [
+  {
+   "sinif": "Yapılaşma",
+   "dw_2017_ha": 6385.0,
+   "dw_2025_ha": 8058.0,
+   "dw_fark_ha": 1673.0,
+   "dw_degisim_yuzde": 26.2,
+   "esri_2017_ha": 5841,
+   "esri_2025_ha": 8218,
+   "esri_fark_ha": 2377
+  },
+  {
+   "sinif": "Tarım",
+   "dw_2017_ha": 26323.0,
+   "dw_2025_ha": 25189.0,
+   "dw_fark_ha": -1134.0,
+   "dw_degisim_yuzde": -4.3,
+   "esri_2017_ha": 26315,
+   "esri_2025_ha": 25409,
+   "esri_fark_ha": -906
+  },
+  {
+   "sinif": "Çalılık/mera",
+   "dw_2017_ha": 12751.0,
+   "dw_2025_ha": 11791.0,
+   "dw_fark_ha": -960.0,
+   "dw_degisim_yuzde": -7.5,
+   "esri_2017_ha": 20460,
+   "esri_2025_ha": 18405,
+   "esri_fark_ha": -2055
+  },
+  {
+   "sinif": "Ağaç",
+   "dw_2017_ha": 14704.0,
+   "dw_2025_ha": 15171.0,
+   "dw_fark_ha": 467.0,
+   "dw_degisim_yuzde": 3.2,
+   "esri_2017_ha": 8269,
+   "esri_2025_ha": 9411,
+   "esri_fark_ha": 1142
+  },
+  {
+   "sinif": "Su",
+   "dw_2017_ha": 10216.0,
+   "dw_2025_ha": 9435.0,
+   "dw_fark_ha": -781.0,
+   "dw_degisim_yuzde": -7.6,
+   "esri_2017_ha": 9404,
+   "esri_2025_ha": 8700,
+   "esri_fark_ha": -704
+  },
+  {
+   "sinif": "Sulak alan",
+   "dw_2017_ha": 692.0,
+   "dw_2025_ha": 524.0,
+   "dw_fark_ha": -168.0,
+   "dw_degisim_yuzde": -24.3,
+   "esri_2017_ha": 1207,
+   "esri_2025_ha": 1020,
+   "esri_fark_ha": -187
+  },
+  {
+   "sinif": "Çıplak toprak",
+   "dw_2017_ha": 826.0,
+   "dw_2025_ha": 1715.0,
+   "dw_fark_ha": 889.0,
+   "dw_degisim_yuzde": 107.6,
+   "esri_2017_ha": 345,
+   "esri_2025_ha": 668,
+   "esri_fark_ha": 323
+  },
+  {
+   "sinif": "Çayır",
+   "dw_2017_ha": 55.0,
+   "dw_2025_ha": 69.0,
+   "dw_fark_ha": 14.0,
+   "dw_degisim_yuzde": 25.5,
+   "esri_2017_ha": null,
+   "esri_2025_ha": null,
+   "esri_fark_ha": null
+  }
+ ],
+ "yeni_yapilasma_2017_2025": {
+  "toplam_ha": 2216.0,
+  "onceki_sinif_ha": {
+   "Su": 12.0,
+   "Ağaç": 192.0,
+   "Çayır": 1.0,
+   "Sulak alan": 5.0,
+   "Tarım": 1356.0,
+   "Çalılık/mera": 519.0,
+   "Çıplak toprak": 131.0
+  }
+ },
+ "esri_yillik": {
+  "bolge": "Menemen ve Gediz Deltası (harita görünümü, merkez 26.98E 38.62N, zoom 12)",
+  "kaynak": "Esri Sentinel-2 10m Land Cover (Esri & Impact Observatory)",
+  "toplam_alan_ha_yaklasik": 71839,
+  "yillar": [
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "siniflar": {
+   "Su": {
+    "yuzde": [
+     13.09,
+     13.23,
+     13.24,
+     12.4,
+     12.98,
+     12.04,
+     12.76,
+     12.42,
+     12.11
+    ],
+    "hektar": [
+     9404,
+     9504,
+     9511,
+     8908,
+     9325,
+     8649,
+     9167,
+     8922,
+     8700
+    ]
+   },
+   "Ağaç": {
+    "yuzde": [
+     11.51,
+     11.23,
+     12.97,
+     13.18,
+     13.09,
+     12.31,
+     13.23,
+     13.23,
+     13.1
+    ],
+    "hektar": [
+     8269,
+     8068,
+     9318,
+     9468,
+     9404,
+     8843,
+     9504,
+     9504,
+     9411
+    ]
+   },
+   "Sulak alan": {
+    "yuzde": [
+     1.68,
+     1.11,
+     1.28,
+     1.34,
+     1.09,
+     1.27,
+     1.32,
+     1.47,
+     1.42
+    ],
+    "hektar": [
+     1207,
+     797,
+     920,
+     963,
+     783,
+     912,
+     948,
+     1056,
+     1020
+    ]
+   },
+   "Tarım": {
+    "yuzde": [
+     36.63,
+     36.37,
+     36.81,
+     35.78,
+     36.1,
+     35.84,
+     35.68,
+     35.31,
+     35.37
+    ],
+    "hektar": [
+     26315,
+     26128,
+     26444,
+     25704,
+     25934,
+     25747,
+     25632,
+     25366,
+     25409
+    ]
+   },
+   "Yapılaşma": {
+    "yuzde": [
+     8.13,
+     8.82,
+     9.02,
+     9.68,
+     9.86,
+     10.29,
+     10.62,
+     11.33,
+     11.44
+    ],
+    "hektar": [
+     5841,
+     6336,
+     6480,
+     6954,
+     7083,
+     7392,
+     7629,
+     8139,
+     8218
+    ]
+   },
+   "Çıplak toprak": {
+    "yuzde": [
+     0.48,
+     0.3,
+     0.27,
+     0.93,
+     0.35,
+     1.07,
+     0.45,
+     0.76,
+     0.93
+    ],
+    "hektar": [
+     345,
+     216,
+     194,
+     668,
+     251,
+     769,
+     323,
+     546,
+     668
+    ]
+   },
+   "Mera/çalılık": {
+    "yuzde": [
+     28.48,
+     28.95,
+     26.42,
+     26.69,
+     26.51,
+     27.17,
+     25.94,
+     25.48,
+     25.62
+    ],
+    "hektar": [
+     20460,
+     20797,
+     18980,
+     19174,
+     19044,
+     19519,
+     18635,
+     18305,
+     18405
+    ]
+   }
+  }
+ }
+}
