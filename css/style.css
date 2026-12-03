@@ -153,3 +153,5 @@ table.mini { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-t
 table.mini th, table.mini td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #e6e1d4; }
 table.mini th { color: var(--muted); font-weight: 600; font-size: 12px; }
 table.mini tr.best td { font-weight: 700; background: var(--yellow-soft); }
+table.mini tr.hyb td:first-child { color: var(--brown); }
+.hyb-note { background: var(--cream); border-left: 4px solid var(--yellow); border-radius: 8px; padding: 10px 12px; font-size: 13.5px; margin-top: 10px; }

@@ -26,17 +26,22 @@ Soru: bugün yapılaşmamış bir nokta önümüzdeki 4 yılda yapılaşacak mı
 - `gee_automl_dataset.js` — Earth Engine'de Menemen'den 40.000 rastgele nokta; arazi sınıfı olasılıkları, çevre yapılaşma oranı,
   uzaklıklar, kot/eğim, taşkın izi, yüzey sıcaklığı, NDVI.
 - `noticemap_automl.ipynb` — Google Colab not defteri. Zamansal doğrulama: eğitim 2017→2021, test 2021→2025, tahmin 2025→2029.
-  AutoML araçları: **AutoGluon** ve **FLAML**; taban çizgisi: lojistik regresyon.
+  AutoML araçları: **AutoGluon** ve **FLAML**; taban çizgisi: lojistik regresyon; ayrıca üç modelin hibrit birleştirmesi.
 - `sonuclar/` — model karşılaştırması, özellik önemi, `tahmin_2029.csv` ve grafikler.
 - `pipeline/add_prediction.py` — tahmini 1 km grid'e ve mahallelere aktarır (harita katmanı "2029 yapılaşma olasılığı").
 
 | Model | ROC-AUC | PR-AUC |
 |---|---|---|
 | Lojistik regresyon (taban) | 0,921 | 0,281 |
-| AutoGluon | 0,926 | 0,263 |
-| FLAML | 0,907 | 0,230 |
+| AutoGluon | 0,924 | 0,275 |
+| FLAML | 0,911 | 0,234 |
+| Hibrit: üç modelin ortalaması | 0,927 | 0,287 |
+| Hibrit: LR + AutoGluon | 0,927 | 0,295 |
+| Hibrit: stacking | 0,928 | 0,291 |
 
-AutoML, basit taban modeli belirgin şekilde geçemedi: yapılaşmayı en çok belirleyen bilgi noktanın çevresinde zaten yapı olup olmaması.
+Tek başına AutoML, basit taban modeli belirgin şekilde geçemedi: yapılaşmayı en çok belirleyen bilgi noktanın çevresinde zaten yapı olup olmaması.
+Modellerin hibrit birleştirilmesi (sıralama ortalaması ve stacking) ise tek modellerin hepsinden daha iyi sonuç verdi. Stacking ağırlıkları eğitim verisinden
+ayrılan %20'lik doğrulama kümesinde öğrenildi; test dönemi (2021→2025) hiçbir seçimde kullanılmadı.
 
 ## Ekip — ListCrafty
 Ceren Serbest · Yaren Ay · Bersu Güneş

@@ -191,7 +191,7 @@ function renderAutoML() {
   const el = document.getElementById('automlCard');
   if (!a) { document.getElementById('automlSection').style.display = 'none'; return; }
   const best = Math.max(...a.models.map(m => m['PR-AUC']));
-  const rows = a.models.map(m => `<tr${m['PR-AUC'] === best ? ' class="best"' : ''}><td>${m.model}</td><td>${fmt(m['ROC-AUC'], 3)}</td><td>${fmt(m['PR-AUC'], 3)}</td><td>${fmt(m['en iyi F1'], 3)}</td></tr>`).join('');
+  const rows = a.models.map(m => `<tr class="${m['PR-AUC'] === best ? 'best' : ''} ${m.model.startsWith('Hibrit') ? 'hyb' : ''}"><td>${m.model}</td><td>${fmt(m['ROC-AUC'], 3)}</td><td>${fmt(m['PR-AUC'], 3)}</td><td>${fmt(m['en iyi F1'], 3)}</td></tr>`).join('');
   el.classList.remove('muted');
   el.innerHTML = `
     <div class="detail-grid">
@@ -199,8 +199,10 @@ function renderAutoML() {
       <div><b>${fmt(a.points_used)}</b><span>tahmin noktası (bugün yapılaşmamış)</span></div>
     </div>
     <table class="mini"><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>F1</th></tr></thead><tbody>${rows}</tbody></table>
-    <p class="note">Eğitim: ${a.train} · Test: ${a.test} (model bu yılları görmedi) · Tahmin: ${a.predict}. Noktaların yalnızca ~%2'si 4 yılda yapılaştığı için asıl ölçü PR-AUC'dir (rastgele tahmin ≈ 0,02).
-    Haritada “2029 yapılaşma olasılığı” katmanını seçerek hücre bazında görebilirsiniz.</p>`;
+    <div class="hyb-note"><b>Hibrit birleştirme:</b> Lojistik regresyon, AutoGluon ve FLAML'ın tahminleri birleştirildiğinde tek modellerin hepsinden daha iyi sonuç alındı.
+    Birleştirme ağırlıkları ve <i>stacking</i> modeli, eğitim verisinden ayrılan %20'lik doğrulama kümesinde öğrenildi; test dönemine dokunulmadı.</div>
+    <p class="note">Eğitim: ${a.train} · Test: ${a.test} (modeller bu yılları görmedi) · Tahmin: ${a.predict}. Noktaların yalnızca ~%2'si 4 yılda yapılaştığı için asıl ölçü PR-AUC'dir (rastgele tahmin ≈ 0,02).
+    Haritadaki “2029 yapılaşma olasılığı” katmanı AutoGluon modeliyle üretilmiştir.</p>`;
   const f = a.top_features;
   new Chart(document.getElementById('featChart'), {
     type: 'bar',
