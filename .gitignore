@@ -2,3 +2,5 @@
 __pycache__/
 *.pyc
 automl/sonuclar_v1/
+*.docx
+*.pdf

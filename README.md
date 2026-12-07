@@ -33,11 +33,18 @@ Soru: bugün yapılaşmamış bir nokta önümüzdeki 4 yılda yapılaşacak mı
 | Model | ROC-AUC | PR-AUC |
 |---|---|---|
 | Lojistik regresyon (taban) | 0,921 | 0,281 |
+| Random Forest | 0,917 | 0,271 |
+| XGBoost | 0,922 | 0,241 |
+| KNN | 0,886 | 0,256 |
+| MLP | 0,926 | 0,265 |
 | AutoGluon | 0,924 | 0,275 |
 | FLAML | 0,911 | 0,234 |
 | Hibrit: üç modelin ortalaması | 0,927 | 0,287 |
 | Hibrit: LR + AutoGluon | 0,927 | 0,295 |
 | Hibrit: stacking | 0,928 | 0,291 |
+| Hibrit: MLP + AutoGluon | 0,929 | 0,282 |
+
+Tüm sonuçlar: `automl/sonuclar/model_karsilastirma_genis.csv`. Makale şekilleri: `automl/makale_sekilleri/`.
 
 Tek başına AutoML, basit taban modeli belirgin şekilde geçemedi: yapılaşmayı en çok belirleyen bilgi noktanın çevresinde zaten yapı olup olmaması.
 Modellerin hibrit birleştirilmesi (sıralama ortalaması ve stacking) ise tek modellerin hepsinden daha iyi sonuç verdi. Stacking ağırlıkları eğitim verisinden
